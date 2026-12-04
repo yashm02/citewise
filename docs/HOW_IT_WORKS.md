@@ -217,7 +217,22 @@ Each claim survives only if (1) its passage number was actually given to the mod
 | Finance & Tax | 0.70 | 0.90 | 0.80 | 100% | 0% | 60% | 100% |
 | Government & Law | 0.92 | 1.00 | 0.94 | 100% | 0% | 67% | 100% |
 
-"Correct" is measured with the offline extractive mode, which only picks the sentence with the most matching words; an LLM writing the answer is expected to score higher. Run `CITEWISE_LLM_PROVIDER=anthropic uv run citewise eval` (or gemini) to measure it.
+"Correct" above is the offline extractive mode, which only picks the sentence with the most matching words.
+
+**With a real LLM writing the answers** (Gemini 3.x Flash, free tier, 4 December 2026):
+
+| Category | Correct | Citation precision | Unanswerable refused | Answerable wrongly refused |
+|---|---|---|---|---|
+| Developer Docs | **100%** | 94.7% | 100% | 0% |
+| Finance & Tax | **80%** | 85.7% | 100% | 10% |
+| Government & Law | **83%** | 92.9% | 100% | 8% |
+
+The four misses, and what each one teaches:
+- **2 × provider outage** (`fin-03`, `law-04`): every Gemini model returned 503 "overloaded". Not a quality problem, but it is why the provider has a timeout, a model list and a circuit breaker, and why errors are reported as `error`, never as a wrong answer.
+- **1 × retrieval miss** (`fin-05`): the REIT definition is one very long paragraph; the model correctly said the passages it got do not answer it.
+- **1 × verifier rejection** (`law-11`): the model's quote for the ₹250 crore penalty (a table in the Schedule) was not word-for-word in the passage, so the answer was withheld instead of shown unverified. That is the safety net doing its job; a fuzzier matcher for tables would recover it.
+
+Citation precision of 86–95% means the model *did* sometimes produce quotes that were not in the source. Every one of those was caught and removed before the user saw it: without verification, those would have been hallucinated citations.
 
 **How it drove decisions:** re-ranking kept (big MRR gain, +1 s); definition splitting added (+0.14 to +0.18 MRR on law and finance); thresholds calibrated from measured similarity ranges.
 

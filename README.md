@@ -16,6 +16,8 @@ Measured by the built-in evaluation suite (`uv run citewise eval`, 43 questions,
 | Finance & Tax (SEBI REIT Regulations) | 0.90 | 0.80 | 100% | 0% | 100% |
 | Government & Law (RERA Act, DPDP Act) | 1.00 | 0.94 | 100% | 0% | 100% |
 
+With Gemini writing the answers: **100% / 80% / 83% correct** (Developer Docs / Finance / Law), and the verifier removed the 5–14% of model claims whose quotes were not actually in the source.
+
 What moved the numbers: cross-encoder re-ranking (Developer Docs MRR 0.69 → 0.88) and one-definition-per-chunk splitting of legal definitions (Law MRR 0.80 → 0.94). Refusal thresholds were calibrated on this same set, so treat those two columns as optimistic. See [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md#10-evaluation-evaluationpy-evalyaml).
 
 ## How it works
