@@ -138,6 +138,8 @@ def _eval_category(rt, cid: str, retrieval_only: bool) -> dict:
                 )
             row["latency_ms"] = round((time.perf_counter() - t) * 1000)
         rows.append(row)
+        outcome = row.get("status", "refused" if row["gate_refused"] else "kept")
+        print(f"  {case['id']:8} rank={row['rank']} {outcome} {row['latency_ms']} ms", flush=True)
     return _summarise(rows, invalid, retrieval_only, category.retrieval.top_k)
 
 

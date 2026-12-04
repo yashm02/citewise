@@ -14,6 +14,7 @@ Providers:
 
 import json
 import re
+import time
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel, ValidationError
@@ -160,15 +161,40 @@ class AnthropicProvider:
 
 
 class GeminiProvider:
-    name = "gemini"
+    """Gemini with a list of models, a per-call timeout and a circuit breaker.
 
-    def __init__(self, models: list[str], api_key: str, client=None):
+    Free-tier models are often overloaded (503) or hang until a deadline. Each
+    call gets a 30 s timeout and no hidden retries; a model that failed with an
+    overload or timeout is skipped for COOLDOWN_S, so later questions do not
+    waste time re-trying it. If every model is cooling down, all are tried.
+    """
+
+    name = "gemini"
+    TIMEOUT_MS = 30_000
+    COOLDOWN_S = 300
+
+    def __init__(self, models: list[str], api_key: str, client=None, clock=time.monotonic):
         if client is None:
             from google import genai
+            from google.genai import types
 
-            client = genai.Client(api_key=api_key)
+            client = genai.Client(
+                api_key=api_key,
+                http_options=types.HttpOptions(
+                    timeout=self.TIMEOUT_MS,
+                    retry_options=types.HttpRetryOptions(attempts=1),
+                ),
+            )
         self._client = client
+        self._clock = clock
+        self._cooling: dict[str, float] = {}  # model -> time it may be tried again
         self.models = models
+        self.model = models[0] if models else ""
+
+    def _order(self) -> list[str]:
+        now = self._clock()
+        healthy = [m for m in self.models if self._cooling.get(m, 0) <= now]
+        return healthy or list(self.models)
 
     def generate(self, question: str, hits: list[Hit], guidance: str) -> Generation:
         import httpx
@@ -181,7 +207,7 @@ class GeminiProvider:
             response_schema=DraftAnswer,
         )
         problems = []
-        for model in self.models:
+        for model in self._order():
             try:
                 resp = self._client.models.generate_content(
                     model=model, contents=build_prompt(question, hits), config=config
@@ -189,6 +215,9 @@ class GeminiProvider:
             except (genai_errors.APIError, httpx.HTTPError) as e:
                 # quota, model not available to this key, overload: try the next
                 problems.append(f"{model}: {type(e).__name__}: {str(e)[:160]}")
+                status = getattr(e, "code", None)
+                if isinstance(e, httpx.TimeoutException) or (status and status >= 500):
+                    self._cooling[model] = self._clock() + self.COOLDOWN_S
                 continue
             if not getattr(resp, "text", None):
                 problems.append(f"{model}: empty response")
@@ -198,6 +227,7 @@ class GeminiProvider:
                 "input_tokens": getattr(meta, "prompt_token_count", None),
                 "output_tokens": getattr(meta, "candidates_token_count", None),
             }
+            self.model = model
             return Generation(_parse(resp.text, "Gemini"), self.name, model, usage)
         raise LLMError("Gemini: no model answered. " + " | ".join(problems))
 

@@ -219,3 +219,25 @@ def test_gemini_provider_falls_back_to_the_next_model():
         "Q?", [hit("t")], ""
     )
     assert tried == ["busy-model", "good-model"] and gen.model == "good-model"
+
+
+def test_gemini_circuit_breaker_skips_a_failing_model_for_a_while():
+    from google.genai import errors
+
+    now = [0.0]
+    tried = []
+
+    def generate_content(model, contents, config):
+        tried.append(model)
+        if model == "busy":
+            raise errors.ServerError(503, {"error": {"message": "overloaded"}})
+        return SimpleNamespace(text=json.dumps(DRAFT), usage_metadata=None)
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    provider = GeminiProvider(["busy", "ok"], api_key="x", client=client, clock=lambda: now[0])
+    provider.generate("Q?", [hit("t")], "")
+    provider.generate("Q?", [hit("t")], "")  # "busy" is cooling down: not tried again
+    assert tried == ["busy", "ok", "ok"]
+    now[0] = GeminiProvider.COOLDOWN_S + 1
+    provider.generate("Q?", [hit("t")], "")  # cooldown over: tried again
+    assert tried[-2:] == ["busy", "ok"]

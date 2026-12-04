@@ -29,7 +29,9 @@ class Settings(BaseSettings):
     llm_provider: str = "auto"
     anthropic_model: str = "claude-opus-5-5"
     anthropic_effort: str = "low"  # short grounded answers; raise if eval shows a gain
-    gemini_models: str = "gemini-3.8-flash,gemini-flash-latest,gemini-2.5-flash"
+    gemini_models: str = (
+        "gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.1-flash-lite"
+    )
 
     # Keys use their conventional names, without the CITEWISE_ prefix.
     anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
