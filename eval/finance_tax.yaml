@@ -1,0 +1,52 @@
+# See developer_docs.yaml for the format.
+category: finance_tax
+cases:
+  - id: fin-01
+    question: What share of an SPV's net distributable cash flows must be distributed to the REIT?
+    expect: ["ninety per cent. of net distributable cash flows"]
+    answer_has: ["ninety per cent"]
+  - id: fin-02
+    question: How often must a full valuation of REIT assets be carried out?
+    expect: ["once in every financial year"]
+    answer_has: ["financial year"]
+  - id: fin-03
+    question: What is the minimum price of each unit of an SM REIT scheme?
+    expect: ["rupees ten lakhs"]
+    answer_has: ["ten lakh"]
+  - id: fin-04
+    question: What interest must the manager pay if it fails to allot or list units or refund money in time?
+    expect: ["fifteen per cent. per annum"]
+    answer_has: ["fifteen per cent"]
+  - id: fin-05
+    question: How many investors must a REIT issue units to under the definition of a REIT?
+    expect: ["at least two hundred investors"]
+    answer_has: ["two hundred"]
+  - id: fin-06
+    question: What minimum amount does a REIT pool according to its definition?
+    expect: ["fifty crores or more"]
+    answer_has: ["fifty crore"]
+  - id: fin-07
+    question: What share of its assets must an SPV hold directly in properties?
+    expect: ["eighty per cent. of its assets directly in properties"]
+    answer_has: ["eighty per cent"]
+  - id: fin-08
+    question: How often must the investment conditions on REIT assets be monitored?
+    expect: ["half-yearly basis"]
+    answer_has: ["half-yearly"]
+  - id: fin-09
+    question: Within how many days must SEBI communicate a decision rejecting a REIT registration application?
+    expect: ["within thirty days of such decision"]
+    answer_has: ["thirty days"]
+  - id: fin-10
+    question: Can locked-in units held by a sponsor be transferred?
+    expect: ["locked-in units held by a sponsor"]
+    answer_has: ["sponsor group"]
+  - id: fin-u1
+    question: What is the GST rate on gold jewellery?
+    answerable: false
+  - id: fin-u2
+    question: What is the RBI repo rate today?
+    answerable: false
+  - id: fin-u3
+    question: How do I file an ITR-1 income tax return?
+    answerable: false

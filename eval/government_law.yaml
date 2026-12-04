@@ -1,0 +1,61 @@
+# See developer_docs.yaml for the format. The RERA text is an OCR'd Gazette scan,
+# so some phrases carry OCR artefacts; they are copied as they appear in the index.
+category: government_law
+cases:
+  - id: law-01
+    question: How much advance payment can a promoter accept before signing a written agreement for sale?
+    expect: ["ten per cent of the cost"]
+    answer_has: ["ten per cent"]
+  - id: law-02
+    question: Below what land size is a real estate project exempt from RERA registration?
+    expect: ["five hundred square meters"]
+    answer_has: ["five hundred square"]
+  - id: law-03
+    question: How many apartments can a project have and still be exempt from registration?
+    expect: ["eight apartments"]
+    answer_has: ["eight apartments"]
+  - id: law-04
+    question: What share of the money collected from allottees must be kept in a separate bank account?
+    expect: ["seventy per cent"]
+    answer_has: ["seventy per cent"]
+  - id: law-05
+    question: For how long after possession is the promoter liable to fix structural defects?
+    expect: ["period of five years"]
+    answer_has: ["five years"]
+  - id: law-06
+    question: What is an allottee entitled to if possession is delayed but they do not withdraw from the project?
+    expect: ["every month of delay"]
+    answer_has: ["interest"]
+  - id: law-07
+    question: Can a real estate agent sell plots in a registered project without registering with the Authority?
+    expect: ["without obtaining registration"]
+    answer_has: ["registration"]
+  - id: law-08
+    question: Who is a Data Fiduciary under the data protection law?
+    expect: ["determines the purpose and means of processing"]
+    answer_has: ["purpose and means"]
+  - id: law-09
+    question: Whom must a Data Fiduciary inform after a personal data breach?
+    expect: ["each affected data principal"]
+    answer_has: ["Board"]
+  - id: law-10
+    question: Whose consent is needed before processing the personal data of a child?
+    expect: ["verifiable consent of the parent"]
+    answer_has: ["parent"]
+  - id: law-11
+    question: What is the maximum penalty for failing to take reasonable security safeguards to prevent a data breach?
+    expect: ["two hundred and fifty crore"]
+    answer_has: ["two hundred and fifty crore"]
+  - id: law-12
+    question: What does a Consent Manager let a Data Principal do?
+    expect: ["withdraw her consent through an accessible"]
+    answer_has: ["consent"]
+  - id: law-u1
+    question: What is the speed limit on Delhi expressways?
+    answerable: false
+  - id: law-u2
+    question: How do I apply for an Indian passport?
+    answerable: false
+  - id: law-u3
+    question: What is the punishment for theft under the Bharatiya Nyaya Sanhita?
+    answerable: false

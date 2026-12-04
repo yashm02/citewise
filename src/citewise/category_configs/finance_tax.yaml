@@ -1,0 +1,26 @@
+id: finance_tax
+name: Finance & Tax
+description: Financial regulations, tax rules and investor documents. Numbers are quoted exactly.
+chunking:
+  structure: legal
+  section_label: Regulation
+  max_chars: 1000
+  overlap: 150
+retrieval:
+  top_k: 6
+  candidates: 30
+  rerank: true
+  # Calibrated on eval/finance_tax.yaml: answerable >= 0.758, unanswerable <= 0.684.
+  min_similarity: 0.72
+answer:
+  guidance: >-
+    Quote numbers, percentages, limits and time periods exactly as written; never
+    round or compute new figures. Say which regulation each rule comes from.
+  disclaimer: >-
+    Information only, not financial or tax advice. Regulations change; verify
+    against the regulator's current text.
+starter_pack:
+  - title: "SEBI (Real Estate Investment Trusts) Regulations, 2014 (amended up to 15 October 2026)"
+    url: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792669152772.pdf
+    filename: sebi-reit-regulations-2014.pdf
+    note: Consolidated text published by SEBI.

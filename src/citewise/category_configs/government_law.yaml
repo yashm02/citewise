@@ -1,0 +1,30 @@
+id: government_law
+name: Government & Law
+description: Acts, rules and regulations published by governments. Answers cite the exact section.
+chunking:
+  structure: legal
+  section_label: Section
+  max_chars: 1000
+  overlap: 150
+retrieval:
+  top_k: 6
+  candidates: 30
+  rerank: true
+  # Calibrated on eval/government_law.yaml: answerable >= 0.719, unanswerable <= 0.655.
+  min_similarity: 0.68
+answer:
+  guidance: >-
+    Quote the operative words of the law. Always say which section a rule comes
+    from. Do not interpret beyond the text, and do not give legal advice.
+  disclaimer: >-
+    Research aid only, not legal advice. Laws are amended; check the current
+    official text and consult a lawyer before acting.
+starter_pack:
+  - title: "The Real Estate (Regulation and Development) Act, 2016"
+    url: https://udd.tripura.gov.in/sites/default/files/2023-10/The%20Real%20Estate%20%28Regulation%20And%20Development%20%29%20Act%2C%202016_compressed.pdf
+    filename: rera-act-2016.pdf
+    note: Gazette text (Act No. 16 of 2016), copy hosted by the Government of Tripura.
+  - title: "The Digital Personal Data Protection Act, 2023"
+    url: https://www.trai.gov.in/sites/default/files/2024-09/DPDT_11082024.pdf
+    filename: dpdp-act-2023.pdf
+    note: Gazette text (Act No. 22 of 2023), copy hosted by TRAI.

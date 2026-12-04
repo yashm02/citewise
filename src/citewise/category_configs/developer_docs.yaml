@@ -1,0 +1,39 @@
+id: developer_docs
+name: Developer Docs
+description: Programming language and framework documentation, style guides and specifications.
+chunking:
+  structure: headings
+  max_chars: 1200   # code examples need room
+  overlap: 150
+retrieval:
+  top_k: 6
+  candidates: 30
+  rerank: true
+  # Calibrated on eval/developer_docs.yaml: answerable >= 0.768, unanswerable <= 0.695.
+  # Set below the answerable minimum so real questions are not refused; the
+  # LLM's own "not answerable" check catches what the gate lets through.
+  min_similarity: 0.72
+answer:
+  guidance: >-
+    Prefer concrete rules and short code examples quoted from the passages.
+    Name the exact document (for example "PEP 8") a rule comes from.
+starter_pack:
+  - title: "PEP 8 – Style Guide for Python Code"
+    url: https://raw.githubusercontent.com/python/peps/main/peps/pep-0008.rst
+    filename: pep-0008.rst
+    note: Python Enhancement Proposals are placed in the public domain.
+  - title: "PEP 20 – The Zen of Python"
+    url: https://raw.githubusercontent.com/python/peps/main/peps/pep-0020.rst
+    filename: pep-0020.rst
+  - title: "PEP 257 – Docstring Conventions"
+    url: https://raw.githubusercontent.com/python/peps/main/peps/pep-0257.rst
+    filename: pep-0257.rst
+  - title: "PEP 484 – Type Hints"
+    url: https://raw.githubusercontent.com/python/peps/main/peps/pep-0484.rst
+    filename: pep-0484.rst
+  - title: "PEP 572 – Assignment Expressions"
+    url: https://raw.githubusercontent.com/python/peps/main/peps/pep-0572.rst
+    filename: pep-0572.rst
+  - title: "PEP 636 – Structural Pattern Matching: Tutorial"
+    url: https://raw.githubusercontent.com/python/peps/main/peps/pep-0636.rst
+    filename: pep-0636.rst

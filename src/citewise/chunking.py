@@ -71,6 +71,48 @@ def chunk_text(text: str, max_chars: int = 1000, overlap: int = 150) -> list[Chu
     return chunks
 
 
+@dataclass(frozen=True)
+class DocumentChunk:
+    """A chunk placed in its document: global offsets, section and pages."""
+
+    text: str
+    start: int
+    end: int
+    index: int
+    section: str | None
+    page_start: int | None
+    page_end: int | None
+
+
+def chunk_document(extracted, chunking) -> list[DocumentChunk]:
+    """Split a whole document: by its sections first, then by size inside each.
+
+    ``extracted`` is an ``extract.Extracted``; ``chunking`` a ``ChunkingConfig``.
+    Offsets in the result refer to ``extracted.text``.
+    """
+    from citewise.sections import find_sections
+
+    out: list[DocumentChunk] = []
+    sections = find_sections(extracted.text, chunking.structure, chunking.section_label)
+    for section in sections:
+        body = extracted.text[section.start : section.end]
+        for piece in chunk_text(body, chunking.max_chars, chunking.overlap):
+            start = section.start + piece.start
+            end = section.start + piece.end
+            out.append(
+                DocumentChunk(
+                    text=piece.text,
+                    start=start,
+                    end=end,
+                    index=len(out),
+                    section=section.heading,
+                    page_start=extracted.page_of(start),
+                    page_end=extracted.page_of(max(start, end - 1)),
+                )
+            )
+    return out
+
+
 def _skip_whitespace(text: str, pos: int) -> int:
     while pos < len(text) and text[pos].isspace():
         pos += 1

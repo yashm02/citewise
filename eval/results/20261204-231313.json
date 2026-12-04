@@ -1,0 +1,395 @@
+{
+  "mode": "retrieval-only",
+  "rerank": false,
+  "categories": {
+    "developer_docs": {
+      "cases": 15,
+      "invalid_cases": [],
+      "hit@1": 0.583,
+      "hit@3": 0.667,
+      "hit@6": 1.0,
+      "mrr": 0.694,
+      "unanswerable_refused": 0.333,
+      "false_refusals": 0.0,
+      "similarity_answerable_min": 0.768,
+      "similarity_unanswerable_max": 0.695,
+      "median_latency_ms": 13,
+      "rows": [
+        {
+          "id": "dev-01",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.836,
+          "gate_refused": false,
+          "latency_ms": 21
+        },
+        {
+          "id": "dev-02",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.853,
+          "gate_refused": false,
+          "latency_ms": 15
+        },
+        {
+          "id": "dev-03",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.77,
+          "gate_refused": false,
+          "latency_ms": 14
+        },
+        {
+          "id": "dev-04",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.895,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "dev-05",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.808,
+          "gate_refused": false,
+          "latency_ms": 11
+        },
+        {
+          "id": "dev-06",
+          "answerable": true,
+          "rank": 6,
+          "best_similarity": 0.768,
+          "gate_refused": false,
+          "latency_ms": 16
+        },
+        {
+          "id": "dev-07",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.805,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "dev-08",
+          "answerable": true,
+          "rank": 4,
+          "best_similarity": 0.868,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "dev-09",
+          "answerable": true,
+          "rank": 2,
+          "best_similarity": 0.861,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "dev-10",
+          "answerable": true,
+          "rank": 6,
+          "best_similarity": 0.831,
+          "gate_refused": false,
+          "latency_ms": 14
+        },
+        {
+          "id": "dev-11",
+          "answerable": true,
+          "rank": 4,
+          "best_similarity": 0.789,
+          "gate_refused": false,
+          "latency_ms": 12
+        },
+        {
+          "id": "dev-12",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.871,
+          "gate_refused": false,
+          "latency_ms": 14
+        },
+        {
+          "id": "dev-u1",
+          "answerable": false,
+          "rank": null,
+          "best_similarity": 0.599,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "dev-u2",
+          "answerable": false,
+          "rank": null,
+          "best_similarity": 0.695,
+          "gate_refused": false,
+          "latency_ms": 11
+        },
+        {
+          "id": "dev-u3",
+          "answerable": false,
+          "rank": null,
+          "best_similarity": 0.465,
+          "gate_refused": true,
+          "latency_ms": 10
+        }
+      ]
+    },
+    "finance_tax": {
+      "cases": 13,
+      "invalid_cases": [],
+      "hit@1": 0.3,
+      "hit@3": 0.6,
+      "hit@6": 0.6,
+      "mrr": 0.433,
+      "unanswerable_refused": 0.0,
+      "false_refusals": 0.0,
+      "similarity_answerable_min": 0.758,
+      "similarity_unanswerable_max": 0.684,
+      "median_latency_ms": 17,
+      "rows": [
+        {
+          "id": "fin-01",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.825,
+          "gate_refused": false,
+          "latency_ms": 20
+        },
+        {
+          "id": "fin-02",
+          "answerable": true,
+          "rank": 2,
+          "best_similarity": 0.849,
+          "gate_refused": false,
+          "latency_ms": 15
+        },
+        {
+          "id": "fin-03",
+          "answerable": true,
+          "rank": 3,
+          "best_similarity": 0.811,
+          "gate_refused": false,
+          "latency_ms": 16
+        },
+        {
+          "id": "fin-04",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.758,
+          "gate_refused": false,
+          "latency_ms": 19
+        },
+        {
+          "id": "fin-05",
+          "answerable": true,
+          "rank": null,
+          "best_similarity": 0.804,
+          "gate_refused": false,
+          "latency_ms": 16
+        },
+        {
+          "id": "fin-06",
+          "answerable": true,
+          "rank": null,
+          "best_similarity": 0.785,
+          "gate_refused": false,
+          "latency_ms": 17
+        },
+        {
+          "id": "fin-07",
+          "answerable": true,
+          "rank": null,
+          "best_similarity": 0.8,
+          "gate_refused": false,
+          "latency_ms": 17
+        },
+        {
+          "id": "fin-08",
+          "answerable": true,
+          "rank": null,
+          "best_similarity": 0.809,
+          "gate_refused": false,
+          "latency_ms": 18
+        },
+        {
+          "id": "fin-09",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.82,
+          "gate_refused": false,
+          "latency_ms": 20
+        },
+        {
+          "id": "fin-10",
+          "answerable": true,
+          "rank": 2,
+          "best_similarity": 0.838,
+          "gate_refused": false,
+          "latency_ms": 16
+        },
+        {
+          "id": "fin-u1",
+          "answerable": false,
+          "rank": null,
+          "best_similarity": 0.596,
+          "gate_refused": false,
+          "latency_ms": 14
+        },
+        {
+          "id": "fin-u2",
+          "answerable": false,
+          "rank": null,
+          "best_similarity": 0.684,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "fin-u3",
+          "answerable": false,
+          "rank": null,
+          "best_similarity": 0.631,
+          "gate_refused": false,
+          "latency_ms": 17
+        }
+      ]
+    },
+    "government_law": {
+      "cases": 15,
+      "invalid_cases": [],
+      "hit@1": 0.667,
+      "hit@3": 0.75,
+      "hit@6": 1.0,
+      "mrr": 0.746,
+      "unanswerable_refused": 0.0,
+      "false_refusals": 0.0,
+      "similarity_answerable_min": 0.719,
+      "similarity_unanswerable_max": 0.655,
+      "median_latency_ms": 13,
+      "rows": [
+        {
+          "id": "law-01",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.785,
+          "gate_refused": false,
+          "latency_ms": 15
+        },
+        {
+          "id": "law-02",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.76,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "law-03",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.749,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "law-04",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.719,
+          "gate_refused": false,
+          "latency_ms": 14
+        },
+        {
+          "id": "law-05",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.777,
+          "gate_refused": false,
+          "latency_ms": 12
+        },
+        {
+          "id": "law-06",
+          "answerable": true,
+          "rank": 3,
+          "best_similarity": 0.785,
+          "gate_refused": false,
+          "latency_ms": 15
+        },
+        {
+          "id": "law-07",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.805,
+          "gate_refused": false,
+          "latency_ms": 14
+        },
+        {
+          "id": "law-08",
+          "answerable": true,
+          "rank": 6,
+          "best_similarity": 0.801,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "law-09",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.815,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "law-10",
+          "answerable": true,
+          "rank": 1,
+          "best_similarity": 0.812,
+          "gate_refused": false,
+          "latency_ms": 14
+        },
+        {
+          "id": "law-11",
+          "answerable": true,
+          "rank": 4,
+          "best_similarity": 0.722,
+          "gate_refused": false,
+          "latency_ms": 15
+        },
+        {
+          "id": "law-12",
+          "answerable": true,
+          "rank": 5,
+          "best_similarity": 0.839,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "law-u1",
+          "answerable": false,
+          "rank": null,
+          "best_similarity": 0.592,
+          "gate_refused": false,
+          "latency_ms": 12
+        },
+        {
+          "id": "law-u2",
+          "answerable": false,
+          "rank": null,
+          "best_similarity": 0.597,
+          "gate_refused": false,
+          "latency_ms": 13
+        },
+        {
+          "id": "law-u3",
+          "answerable": false,
+          "rank": null,
+          "best_similarity": 0.655,
+          "gate_refused": false,
+          "latency_ms": 14
+        }
+      ]
+    }
+  }
+}

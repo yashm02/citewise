@@ -1,0 +1,63 @@
+# Each answerable case: `expect` phrases must ALL appear (case/whitespace-insensitive)
+# in one retrieved passage for retrieval to count as correct. `answer_has` phrases
+# must appear in the final answer or its cited quotes. Every phrase was checked
+# against the indexed documents before being added.
+category: developer_docs
+cases:
+  - id: dev-01
+    question: How many spaces should I use per indentation level in Python?
+    expect: ["4 spaces per indentation level"]
+    answer_has: ["4 spaces"]
+  - id: dev-02
+    question: What is the maximum line length recommended for Python code?
+    expect: ["79 characters"]
+    answer_has: ["79"]
+  - id: dev-03
+    question: Should each import be on its own line?
+    expect: ["separate lines"]
+    answer_has: ["separate lines"]
+  - id: dev-04
+    question: What naming convention should class names use?
+    expect: ["capwords"]
+    answer_has: ["CapWords"]
+  - id: dev-05
+    question: How should function names be written?
+    expect: ["lowercase, with words separated by underscores"]
+    answer_has: ["lowercase"]
+  - id: dev-06
+    question: How should I compare a value to None?
+    expect: ["singletons like none"]
+    answer_has: ["is not"]
+  - id: dev-07
+    question: What quotes should docstrings use?
+    expect: ["triple double quotes"]
+    answer_has: ["triple double quotes"]
+  - id: dev-08
+    question: What does the Zen of Python say about beautiful versus ugly code?
+    expect: ["beautiful is better than ugly"]
+    answer_has: ["Beautiful is better than ugly"]
+  - id: dev-09
+    question: What is the syntax of an assignment expression (the walrus operator)?
+    expect: ["name := expr"]
+    answer_has: [":="]
+  - id: dev-10
+    question: How should constants be named?
+    expect: ["all capital letters with underscores"]
+    answer_has: ["capital letters"]
+  - id: dev-11
+    question: In structural pattern matching, which pattern matches anything without binding it?
+    expect: ["wildcard"]
+    answer_has: ["_"]
+  - id: dev-12
+    question: Is mixing tabs and spaces for indentation allowed in Python 3?
+    expect: ["disallows mixing tabs and spaces"]
+    answer_has: ["disallows"]
+  - id: dev-u1
+    question: How do I configure horizontal pod autoscaling in Kubernetes?
+    answerable: false
+  - id: dev-u2
+    question: How do I declare a mutable variable in Rust?
+    answerable: false
+  - id: dev-u3
+    question: What is the capital city of Australia?
+    answerable: false

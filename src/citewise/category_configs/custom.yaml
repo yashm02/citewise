@@ -1,0 +1,14 @@
+id: custom
+name: Custom
+description: Anything else. Upload your own documents; generic splitting and answer rules apply.
+chunking:
+  structure: headings
+  max_chars: 1000
+  overlap: 150
+retrieval:
+  top_k: 6
+  candidates: 30
+  rerank: true
+  # No evaluation set for arbitrary uploads: a conservative default, below the
+  # calibrated values of the other categories, so real questions are not refused.
+  min_similarity: 0.66
