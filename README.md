@@ -97,6 +97,14 @@ tests/         41 tests (unit + end-to-end on a real Postgres)
 docs/          HOW_IT_WORKS.md: study guide and design notes
 ```
 
+## Dependencies
+
+Declared in `pyproject.toml`, pinned exactly in `uv.lock` (used by `uv sync --frozen`), and exported for plain pip as `requirements.txt` / `requirements-dev.txt`:
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt && pip install --no-deps -e .
+```
+
 ## Development
 
 ```bash
