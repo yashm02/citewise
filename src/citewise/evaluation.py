@@ -58,9 +58,7 @@ def run_eval(categories=None, retrieval_only=False, rerank=True, runtime=None) -
         provider=ExtractiveProvider() if retrieval_only else None,
     )
     mode = "retrieval-only" if retrieval_only else f"full ({rt.provider.name})"
-    print(
-        f"CiteWise evaluation — mode: {mode}, rerank: {rerank and rt.reranker is not None}\n"
-    )
+    print(f"CiteWise evaluation — mode: {mode}, rerank: {rerank and rt.reranker is not None}\n")
 
     report = {"mode": mode, "rerank": bool(rerank and rt.reranker), "categories": {}}
     for cid in ids:
@@ -84,15 +82,12 @@ def _eval_category(rt, cid: str, retrieval_only: bool) -> dict:
     with rt.pool.connection() as conn:
         doc_texts = [
             norm(t)
-            for (t,) in conn.execute(
-                "SELECT text FROM documents WHERE category = %s", (cid,)
-            )
+            for (t,) in conn.execute("SELECT text FROM documents WHERE category = %s", (cid,))
         ]
     invalid = [
         c["id"]
         for c in cases
-        if c["answerable"]
-        and not any(all(norm(p) in t for p in c["expect"]) for t in doc_texts)
+        if c["answerable"] and not any(all(norm(p) in t for p in c["expect"]) for t in doc_texts)
     ]
 
     rows = []
@@ -101,9 +96,7 @@ def _eval_category(rt, cid: str, retrieval_only: bool) -> dict:
             continue
         with rt.pool.connection() as conn:
             t = time.perf_counter()
-            retrieval = search(
-                conn, rt.embedder, category, case["question"], rt.reranker
-            )
+            retrieval = search(conn, rt.embedder, category, case["question"], rt.reranker)
             rank = next(
                 (
                     i
@@ -132,9 +125,7 @@ def _eval_category(rt, cid: str, retrieval_only: bool) -> dict:
                     rt.reranker,
                     retrieval=retrieval,
                 )
-                blob = norm(
-                    result.answer + " " + " ".join(c.quote for c in result.citations)
-                )
+                blob = norm(result.answer + " " + " ".join(c.quote for c in result.citations))
                 row.update(
                     status=result.status,
                     correct=result.status == "answered"
@@ -150,21 +141,15 @@ def _eval_category(rt, cid: str, retrieval_only: bool) -> dict:
     return _summarise(rows, invalid, retrieval_only, category.retrieval.top_k)
 
 
-def _summarise(
-    rows: list[dict], invalid: list[str], retrieval_only: bool, k: int
-) -> dict:
+def _summarise(rows: list[dict], invalid: list[str], retrieval_only: bool, k: int) -> dict:
     ans = [r for r in rows if r["answerable"]]
     unans = [r for r in rows if not r["answerable"]]
 
     def share(items, pred):
-        return (
-            round(sum(1 for r in items if pred(r)) / len(items), 3) if items else None
-        )
+        return round(sum(1 for r in items if pred(r)) / len(items), 3) if items else None
 
-    if retrieval_only:
-        refused = lambda r: r["gate_refused"]
-    else:
-        refused = lambda r: r["status"] == "not_found"
+    def refused(r: dict) -> bool:
+        return r["gate_refused"] if retrieval_only else r["status"] == "not_found"
 
     summary = {
         "cases": len(rows),
@@ -172,22 +157,14 @@ def _summarise(
         "hit@1": share(ans, lambda r: r["rank"] == 1),
         "hit@3": share(ans, lambda r: r["rank"] is not None and r["rank"] <= 3),
         f"hit@{k}": share(ans, lambda r: r["rank"] is not None),
-        "mrr": round(
-            statistics.mean((1 / r["rank"]) if r["rank"] else 0 for r in ans), 3
-        )
+        "mrr": round(statistics.mean((1 / r["rank"]) if r["rank"] else 0 for r in ans), 3)
         if ans
         else None,
         "unanswerable_refused": share(unans, refused),
         "false_refusals": share(ans, refused),
-        "similarity_answerable_min": min(
-            (r["best_similarity"] for r in ans), default=None
-        ),
-        "similarity_unanswerable_max": max(
-            (r["best_similarity"] for r in unans), default=None
-        ),
-        "median_latency_ms": statistics.median(r["latency_ms"] for r in rows)
-        if rows
-        else None,
+        "similarity_answerable_min": min((r["best_similarity"] for r in ans), default=None),
+        "similarity_unanswerable_max": max((r["best_similarity"] for r in unans), default=None),
+        "median_latency_ms": statistics.median(r["latency_ms"] for r in rows) if rows else None,
         "rows": rows,
     }
     if not retrieval_only:
@@ -219,9 +196,7 @@ def _print_table(report: dict) -> None:
     for cid, s in report["categories"].items():
         print(f"{cid:16}" + "".join(f"{s.get(c, '-')!s:>22}" for c in _COLUMNS))
         if s["invalid_cases"]:
-            print(
-                f"   invalid cases (expected text not in documents): {s['invalid_cases']}"
-            )
+            print(f"   invalid cases (expected text not in documents): {s['invalid_cases']}")
         misses = [r["id"] for r in s["rows"] if r["answerable"] and r["rank"] is None]
         if misses:
             print(f"   retrieval misses: {misses}")
@@ -239,7 +214,5 @@ def _markdown(report: dict) -> str:
         "|---|" + "---|" * len(_COLUMNS),
     ]
     for cid, s in report["categories"].items():
-        lines.append(
-            f"| {cid} | " + " | ".join(str(s.get(c, "-")) for c in _COLUMNS) + " |"
-        )
+        lines.append(f"| {cid} | " + " | ".join(str(s.get(c, "-")) for c in _COLUMNS) + " |")
     return "\n".join(lines) + "\n"

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CiteWise</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66;
+    --border: #e3e3de; --accent: #2f5bd3; --accent-soft: #e8eefc;
+    --ok: #1f7a4d; --warn: #9a6400; --err: #b3261e; --mark: #fff1a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --panel: #1e1e1c; --text: #ecece8; --muted: #a3a39c;
+      --border: #33332f; --accent: #8aa8ff; --accent-soft: #23293a;
+      --ok: #6fd3a0; --warn: #f0b85a; --err: #ff8a80; --mark: #5a4b00;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--text); }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--border);
+         border-radius: 999px; padding: 2px 10px; }
+  .sub { color: var(--muted); margin: 4px 0 24px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 28px 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+          cursor: pointer; text-align: left; color: inherit; font: inherit; }
+  .card:hover { border-color: var(--accent); }
+  .card.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .card b { display: block; margin-bottom: 4px; }
+  .card small { color: var(--muted); }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .row { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; font: inherit; padding: 10px 12px; border: 1px solid var(--border);
+                     border-radius: 8px; background: var(--bg); color: var(--text); min-width: 0; }
+  button.primary { font: inherit; padding: 10px 16px; border: 0; border-radius: 8px;
+                   background: var(--accent); color: #fff; cursor: pointer; }
+  button.primary:disabled { opacity: .5; cursor: default; }
+  .examples { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .examples button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: transparent;
+                     color: var(--muted); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+  .examples button:hover { color: var(--accent); border-color: var(--accent); }
+  .status { font-weight: 600; font-size: 13px; }
+  .status.answered { color: var(--ok); } .status.not_found { color: var(--warn); } .status.error { color: var(--err); }
+  .answer { font-size: 17px; margin: 8px 0 4px; }
+  sup a { color: var(--accent); text-decoration: none; font-weight: 600; cursor: pointer; padding: 0 1px; }
+  .source { border-top: 1px solid var(--border); padding: 12px 0; }
+  .source .meta { font-size: 13px; color: var(--muted); }
+  .source blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--accent); }
+  .source.flash { background: var(--accent-soft); border-radius: 8px; }
+  .link { color: var(--accent); cursor: pointer; font-size: 13px; background: none; border: 0; padding: 0; font: inherit; }
+  .disclaimer { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .small { font-size: 12px; color: var(--muted); }
+  details { margin-top: 12px; } summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+  td, th { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  dialog { max-width: 760px; width: calc(100% - 32px); border: 1px solid var(--border); border-radius: 12px;
+           background: var(--panel); color: var(--text); padding: 18px; }
+  dialog::backdrop { background: rgb(0 0 0 / .45); }
+  .ctx { white-space: pre-wrap; max-height: 60vh; overflow: auto; font-size: 14px; }
+  mark { background: var(--mark); color: inherit; padding: 0 2px; }
+  .hidden { display: none; }
+  .upload { margin-top: 12px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Cite<span>Wise</span></h1>
+    <span class="tag" id="mode">connecting…</span>
+  </header>
+  <p class="sub">Answers from your documents, with every claim checked against a quoted source, or an honest “not found”.</p>
+
+  <h2>1 · Choose a category</h2>
+  <div class="grid" id="categories"></div>
+
+  <section id="workspace" class="hidden">
+    <h2>2 · Ask a question</h2>
+    <div class="panel">
+      <form class="row" id="ask-form">
+        <input type="text" id="question" placeholder="Ask about the documents in this category…" maxlength="500" autocomplete="off">
+        <button class="primary" id="ask-btn">Ask</button>
+      </form>
+      <div class="examples" id="examples"></div>
+      <div class="upload">
+        <span id="doc-count"></span> ·
+        <label class="link" for="file">Add a document</label>
+        <input type="file" id="file" class="hidden" accept=".pdf,.md,.markdown,.rst,.txt,.html,.htm">
+        <span id="upload-status"></span>
+      </div>
+    </div>
+
+    <div id="result" class="hidden">
+      <h2>Answer</h2>
+      <div class="panel">
+        <div class="status" id="status"></div>
+        <div class="answer" id="answer"></div>
+        <div id="sources"></div>
+        <div class="disclaimer" id="disclaimer"></div>
+        <details>
+          <summary>How this answer was produced</summary>
+          <p class="small" id="timings"></p>
+          <table id="retrieved"></table>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="viewer">
+  <div class="row" style="justify-content: space-between; align-items: baseline;">
+    <b id="viewer-title"></b>
+    <button class="link" onclick="document.getElementById('viewer').close()">Close</button>
+  </div>
+  <div class="ctx" id="viewer-body"></div>
+</dialog>
+
+<script>
+const EXAMPLES = {
+  developer_docs: ["How many spaces per indentation level?", "How should constants be named?", "What is the walrus operator syntax?"],
+  government_law: ["How much advance can a promoter take before an agreement for sale?", "Who is a Data Fiduciary?", "Whom must be told after a personal data breach?"],
+  finance_tax: ["What share of cash flows must an SPV distribute?", "What is the minimum unit price of an SM REIT?", "How often is a full valuation required?"],
+};
+const $ = (id) => document.getElementById(id);
+let current = null;
+
+function el(tag, attrs = {}, text) {
+  const node = document.createElement(tag);
+  Object.assign(node, attrs);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.detail || res.statusText);
+  return body;
+}
+
+async function loadHealth() {
+  try {
+    const h = await api("/api/health");
+    const mode = h.provider === "extractive" ? "offline mode (no AI model)" : `answers by ${h.provider} · ${h.model}`;
+    $("mode").textContent = `${mode} · ${h.chunks} passages indexed`;
+  } catch (e) { $("mode").textContent = "API unavailable"; }
+}
+
+async function loadCategories() {
+  const cats = await api("/api/categories");
+  const grid = $("categories");
+  grid.replaceChildren();
+  for (const c of cats) {
+    const card = el("button", { className: "card" });
+    card.append(el("b", {}, c.name), el("small", {}, c.description));
+    card.append(el("div", { className: "small" }, `${c.documents} document${c.documents === 1 ? "" : "s"}`));
+    card.onclick = () => selectCategory(c, card);
+    grid.append(card);
+  }
+}
+
+function selectCategory(c, card) {
+  current = c;
+  document.querySelectorAll(".card").forEach((n) => n.classList.remove("selected"));
+  card.classList.add("selected");
+  $("workspace").classList.remove("hidden");
+  $("result").classList.add("hidden");
+  $("doc-count").textContent = `${c.documents} document${c.documents === 1 ? "" : "s"} in ${c.name}`;
+  const ex = $("examples");
+  ex.replaceChildren();
+  for (const q of EXAMPLES[c.id] || []) {
+    const b = el("button", { type: "button" }, q);
+    b.onclick = () => { $("question").value = q; ask(); };
+    ex.append(b);
+  }
+  $("question").focus();
+}
+
+async function ask() {
+  const question = $("question").value.trim();
+  if (!current || question.length < 3) return;
+  $("ask-btn").disabled = true;
+  $("ask-btn").textContent = "Thinking…";
+  try {
+    const r = await api("/api/ask", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ category: current.id, question }),
+    });
+    render(r);
+  } catch (e) {
+    render({ status: "error", message: e.message, citations: [], retrieved: [], timings_ms: {} });
+  } finally {
+    $("ask-btn").disabled = false;
+    $("ask-btn").textContent = "Ask";
+  }
+}
+
+function render(r) {
+  $("result").classList.remove("hidden");
+  const labels = { answered: "Answered from the documents", not_found: "Not found in the documents", error: "Could not answer" };
+  $("status").className = `status ${r.status}`;
+  $("status").textContent = labels[r.status] || r.status;
+
+  const answer = $("answer");
+  answer.replaceChildren();
+  if (r.status === "answered") {
+    // Split "text [1] more [2]" into text and clickable citation markers.
+    for (const part of r.answer.split(/(\[\d+\])/)) {
+      const m = part.match(/^\[(\d+)\]$/);
+      if (m) {
+        const sup = el("sup");
+        const a = el("a", { title: "Show source" }, `[${m[1]}]`);
+        a.onclick = () => flash(m[1]);
+        sup.append(a);
+        answer.append(sup);
+      } else {
+        answer.append(document.createTextNode(part));
+      }
+    }
+  } else {
+    answer.textContent = r.message || "";
+  }
+
+  const sources = $("sources");
+  sources.replaceChildren();
+  for (const c of r.citations) {
+    const box = el("div", { className: "source", id: `src-${c.number}` });
+    const pages = c.page_start ? (c.page_end && c.page_end !== c.page_start ? `pp. ${c.page_start}–${c.page_end}` : `p. ${c.page_start}`) : null;
+    const meta = [c.title, c.section, pages].filter(Boolean).join(" · ");
+    box.append(el("div", { className: "meta" }, `[${c.number}] ${meta}`));
+    box.append(el("blockquote", {}, c.quote));
+    const view = el("button", { className: "link", type: "button" }, "View in document");
+    view.onclick = () => showContext(c);
+    box.append(view);
+    sources.append(box);
+  }
+
+  $("disclaimer").textContent = r.disclaimer || "";
+  const t = r.timings_ms || {};
+  const usage = r.usage && r.usage.input_tokens ? ` · tokens in/out: ${r.usage.input_tokens}/${r.usage.output_tokens}` : "";
+  const rejected = r.rejected_claims ? ` · ${r.rejected_claims} unverifiable claim(s) removed` : "";
+  $("timings").textContent =
+    `${r.provider || ""} ${r.model || ""} · best similarity ${r.best_similarity ?? "-"} · ` +
+    Object.entries(t).map(([k, v]) => `${k} ${v} ms`).join(" · ") + usage + rejected;
+
+  const table = $("retrieved");
+  table.replaceChildren();
+  const head = el("tr");
+  for (const h of ["#", "passage", "section", "vector rank", "keyword rank", "re-rank score"]) head.append(el("th", {}, h));
+  table.append(head);
+  (r.retrieved || []).forEach((h, i) => {
+    const row = el("tr");
+    for (const v of [i + 1, h.preview + "…", h.section || "", h.vector_rank ?? "–", h.keyword_rank ?? "–", h.rerank_score ?? "–"]) {
+      row.append(el("td", {}, String(v)));
+    }
+    table.append(row);
+  });
+}
+
+function flash(n) {
+  const box = $(`src-${n}`);
+  if (!box) return;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+  box.classList.add("flash");
+  setTimeout(() => box.classList.remove("flash"), 1200);
+}
+
+async function showContext(c) {
+  const ctx = await api(`/api/documents/${c.document_id}/context?start=${c.quote_start}&end=${c.quote_end}`);
+  $("viewer-title").textContent = [ctx.title, c.section].filter(Boolean).join(" · ");
+  const body = $("viewer-body");
+  body.replaceChildren(document.createTextNode("…" + ctx.before), el("mark", {}, ctx.quote), document.createTextNode(ctx.after + "…"));
+  $("viewer").showModal();
+}
+
+$("ask-form").onsubmit = (e) => { e.preventDefault(); ask(); };
+
+$("file").onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file || !current) return;
+  $("upload-status").textContent = `Indexing ${file.name}…`;
+  const form = new FormData();
+  form.append("file", file);
+  try {
+    const r = await api(`/api/categories/${current.id}/documents`, { method: "POST", body: form });
+    $("upload-status").textContent = r.duplicate ? "Already indexed." : `Added “${r.title}” (${r.chunks} passages).`;
+    await loadCategories();
+  } catch (err) {
+    $("upload-status").textContent = `Upload failed: ${err.message}`;
+  }
+  e.target.value = "";
+};
+
+loadHealth();
+loadCategories();
+</script>
+</body>
+</html>

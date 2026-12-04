@@ -77,9 +77,7 @@ def test_indexes_are_sequential():
     assert [c.index for c in chunks] == list(range(len(chunks)))
 
 
-@pytest.mark.parametrize(
-    "max_chars, overlap", [(100, 100), (100, 150), (0, 0), (100, -1)]
-)
+@pytest.mark.parametrize("max_chars, overlap", [(100, 100), (100, 150), (0, 0), (100, -1)])
 def test_invalid_settings_are_rejected(max_chars, overlap):
     with pytest.raises(ValueError):
         chunk_text("anything", max_chars=max_chars, overlap=overlap)

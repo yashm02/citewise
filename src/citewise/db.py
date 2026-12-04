@@ -66,9 +66,7 @@ def _configure(conn: psycopg.Connection) -> None:
     register_vector(conn)
 
 
-def make_pool(
-    database_url: str, min_size: int = 1, max_size: int = 5
-) -> ConnectionPool:
+def make_pool(database_url: str, min_size: int = 1, max_size: int = 5) -> ConnectionPool:
     # The extension must exist before register_vector can find the type.
     with psycopg.connect(database_url, autocommit=True) as conn:
         conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
@@ -90,13 +88,10 @@ def connection(pool: ConnectionPool):
 def init_schema(conn: psycopg.Connection, embedding_model: str, dim: int) -> None:
     """Create tables if missing and check the stored vectors match the model."""
     conn.execute(SCHEMA.format(dim=dim))
-    row = conn.execute(
-        "SELECT value FROM meta WHERE key = 'embedding_model'"
-    ).fetchone()
+    row = conn.execute("SELECT value FROM meta WHERE key = 'embedding_model'").fetchone()
     if row is None:
         conn.execute(
-            "INSERT INTO meta (key, value) VALUES ('embedding_model', %s), "
-            "('embedding_dim', %s)",
+            "INSERT INTO meta (key, value) VALUES ('embedding_model', %s), ('embedding_dim', %s)",
             (embedding_model, str(dim)),
         )
     elif row[0] != embedding_model:

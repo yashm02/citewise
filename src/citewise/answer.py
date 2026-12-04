@@ -81,10 +81,7 @@ def ask(
     timings = dict(retrieval.timings_ms)
     retrieved = [_hit_summary(h) for h in retrieval.hits]
 
-    if (
-        not retrieval.hits
-        or retrieval.best_similarity < category.retrieval.min_similarity
-    ):
+    if not retrieval.hits or retrieval.best_similarity < category.retrieval.min_similarity:
         timings["total"] = _ms(started)
         return AnswerResult(
             **base,
@@ -99,9 +96,7 @@ def ask(
 
     t = time.perf_counter()
     try:
-        generation = provider.generate(
-            question, retrieval.hits, category.answer.guidance
-        )
+        generation = provider.generate(question, retrieval.hits, category.answer.guidance)
     except LLMError as e:
         timings["generate"] = _ms(t)
         timings["total"] = _ms(started)

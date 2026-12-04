@@ -108,9 +108,7 @@ def _pages(a: int | None, b: int | None) -> str:
 class AnthropicProvider:
     name = "anthropic"
 
-    def __init__(
-        self, model: str, effort: str, api_key: str | None = None, client=None
-    ):
+    def __init__(self, model: str, effort: str, api_key: str | None = None, client=None):
         import anthropic
 
         self.model = model
@@ -142,9 +140,7 @@ class AnthropicProvider:
         except anthropic.AuthenticationError as e:
             raise LLMError("Anthropic: invalid or missing API key") from e
         except anthropic.RateLimitError as e:
-            raise LLMError(
-                "Anthropic: rate limited after retries; try again later"
-            ) from e
+            raise LLMError("Anthropic: rate limited after retries; try again later") from e
         except anthropic.APIStatusError as e:
             raise LLMError(f"Anthropic API error {e.status_code}: {e.message}") from e
         except anthropic.APIConnectionError as e:
@@ -219,9 +215,7 @@ class ExtractiveProvider:
         q_words = _words(question)
         claims = []
         for i, h in enumerate(hits[: self.max_claims], start=1):
-            sentences = [
-                s.strip() for s in re.split(r"(?<=[.;:])\s+", h.text) if s.strip()
-            ]
+            sentences = [s.strip() for s in re.split(r"(?<=[.;:])\s+", h.text) if s.strip()]
             if not sentences:
                 continue
             best = max(sentences, key=lambda s: len(q_words & _words(s)))
@@ -247,21 +241,13 @@ def make_provider(settings):
     """Pick the answer writer from settings (`auto` prefers Claude, then Gemini)."""
     choice = settings.llm_provider
     anthropic_key = (
-        settings.anthropic_api_key.get_secret_value()
-        if settings.anthropic_api_key
-        else None
+        settings.anthropic_api_key.get_secret_value() if settings.anthropic_api_key else None
     )
-    gemini_key = (
-        settings.gemini_api_key.get_secret_value() if settings.gemini_api_key else None
-    )
+    gemini_key = settings.gemini_api_key.get_secret_value() if settings.gemini_api_key else None
     if choice == "auto":
-        choice = (
-            "anthropic" if anthropic_key else "gemini" if gemini_key else "extractive"
-        )
+        choice = "anthropic" if anthropic_key else "gemini" if gemini_key else "extractive"
     if choice == "anthropic":
-        return AnthropicProvider(
-            settings.anthropic_model, settings.anthropic_effort, anthropic_key
-        )
+        return AnthropicProvider(settings.anthropic_model, settings.anthropic_effort, anthropic_key)
     if choice == "gemini":
         if not gemini_key:
             raise LLMError("CITEWISE_LLM_PROVIDER=gemini but GEMINI_API_KEY is not set")

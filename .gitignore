@@ -14,3 +14,4 @@ wheels/
 !.env.example
 .DS_Store
 data/raw/
+eval/results/*.json

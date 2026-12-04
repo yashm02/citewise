@@ -109,11 +109,7 @@ def _split_definitions(text: str, sections: list[Section]) -> list[Section]:
             start = s.start + m.start()
             end = s.start + defs[i + 1].start() if i + 1 < len(defs) else s.end
             term = m.group(2).strip()
-            where = (
-                f"{s.heading}({m.group(1)})"
-                if s.heading
-                else f"Definition ({m.group(1)})"
-            )
+            where = f"{s.heading}({m.group(1)})" if s.heading else f"Definition ({m.group(1)})"
             out.append(Section(start, end, f"{where} “{term}”"))
     return out
 
@@ -163,10 +159,6 @@ def _legal_marks(text: str, label: str) -> list[tuple[int, str]]:
             # Section-like numbers after the last accepted one mean the
             # detector lost track; do not pretend the rest is one section.
             lost_track = any(o > start and n > number for o, n in rejected_later)
-            heading = (
-                f"{label}s {number} onwards"
-                if lost_track
-                else f"{label} {number}{suffix}"
-            )
+            heading = f"{label}s {number} onwards" if lost_track else f"{label} {number}{suffix}"
         marks.append((start, heading))
     return marks

@@ -13,14 +13,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(
-        env_prefix="CITEWISE_", env_file=".env", extra="ignore"
-    )
+    model_config = SettingsConfigDict(env_prefix="CITEWISE_", env_file=".env", extra="ignore")
 
     # Storage
-    database_url: str = (
-        "postgresql://citewise:citewise_local_only@127.0.0.1:5433/citewise"
-    )
+    database_url: str = "postgresql://citewise:citewise_local_only@127.0.0.1:5433/citewise"
     data_dir: Path = Path("data")
 
     # Embeddings (run locally, no API key)
@@ -36,12 +32,8 @@ class Settings(BaseSettings):
     gemini_models: str = "gemini-3.8-flash,gemini-flash-latest,gemini-2.5-flash"
 
     # Keys use their conventional names, without the CITEWISE_ prefix.
-    anthropic_api_key: SecretStr | None = Field(
-        default=None, validation_alias="ANTHROPIC_API_KEY"
-    )
-    gemini_api_key: SecretStr | None = Field(
-        default=None, validation_alias="GEMINI_API_KEY"
-    )
+    anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
+    gemini_api_key: SecretStr | None = Field(default=None, validation_alias="GEMINI_API_KEY")
 
     # Uploads
     max_upload_mb: int = 25

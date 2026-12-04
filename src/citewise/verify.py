@@ -17,9 +17,7 @@ from dataclasses import dataclass
 from citewise.llm import Claim
 from citewise.retrieve import Hit
 
-_TRANSLATE = str.maketrans(
-    {"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", " ": " "}
-)
+_TRANSLATE = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", " ": " "})
 MIN_QUOTE_WORDS = 3
 
 
@@ -44,20 +42,14 @@ def verify_claims(
     dropped: list[Rejected] = []
     for claim in claims:
         if not 1 <= claim.source <= len(hits):
-            dropped.append(
-                Rejected(claim, f"cites passage {claim.source}, which does not exist")
-            )
+            dropped.append(Rejected(claim, f"cites passage {claim.source}, which does not exist"))
             continue
         hit = hits[claim.source - 1]
         span = locate_quote(claim.quote, hit.text)
         if span is None:
             dropped.append(Rejected(claim, "quote not found in the cited passage"))
             continue
-        kept.append(
-            VerifiedClaim(
-                claim, hit, hit.start_char + span[0], hit.start_char + span[1]
-            )
-        )
+        kept.append(VerifiedClaim(claim, hit, hit.start_char + span[0], hit.start_char + span[1]))
     return kept, dropped
 
 

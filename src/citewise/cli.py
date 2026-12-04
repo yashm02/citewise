@@ -62,9 +62,7 @@ def cmd_categories(args) -> int:
     rt = _runtime(use_reranker=False)
     with rt.pool.connection() as conn:
         counts = dict(
-            conn.execute(
-                "SELECT category, count(*) FROM documents GROUP BY 1"
-            ).fetchall()
+            conn.execute("SELECT category, count(*) FROM documents GROUP BY 1").fetchall()
         )
     for c in load_categories().values():
         print(f"{c.id:16} {counts.get(c.id, 0):3} docs  {c.name}: {c.description}")
@@ -89,11 +87,7 @@ def cmd_starter_pack(args) -> int:
                 _download(doc.url, path)
             with rt.pool.connection() as conn:
                 r = ingest_path(conn, rt.embedder, category, path, title=doc.title)
-            state = (
-                "already indexed"
-                if r.duplicate
-                else f"{r.chunks} chunks in {r.seconds}s"
-            )
+            state = "already indexed" if r.duplicate else f"{r.chunks} chunks in {r.seconds}s"
             print(f"[{cid}] {doc.title}: {state}")
     rt.close()
     return 0
@@ -121,9 +115,8 @@ def cmd_ingest(args) -> int:
     for f in files:
         with rt.pool.connection() as conn:
             r = ingest_path(conn, rt.embedder, category, f)
-        print(
-            f"{f.name}: {'already indexed' if r.duplicate else f'{r.chunks} chunks in {r.seconds}s'}"
-        )
+        state = "already indexed" if r.duplicate else f"{r.chunks} chunks in {r.seconds}s"
+        print(f"{f.name}: {state}")
     rt.close()
     return 0
 
@@ -134,9 +127,7 @@ def cmd_ask(args) -> int:
     category = get_category(args.category)
     rt = _runtime()
     with rt.pool.connection() as conn:
-        result = ask(
-            conn, rt.embedder, rt.provider, category, args.question, rt.reranker
-        )
+        result = ask(conn, rt.embedder, rt.provider, category, args.question, rt.reranker)
     rt.close()
     if args.json:
         print(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))
@@ -147,9 +138,7 @@ def cmd_ask(args) -> int:
         print("\nSources:")
         for c in result.citations:
             where = ", ".join(
-                x
-                for x in [c.section, f"p. {c.page_start}" if c.page_start else None]
-                if x
+                x for x in [c.section, f"p. {c.page_start}" if c.page_start else None] if x
             )
             print(f'  [{c.number}] {c.title} ({where})\n      "{c.quote}"')
     else:

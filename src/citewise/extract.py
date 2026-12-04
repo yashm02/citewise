@@ -42,9 +42,7 @@ class Extracted:
 def extract(path: Path, data: bytes | None = None) -> Extracted:
     suffix = path.suffix.lower()
     if suffix not in SUPPORTED:
-        raise UnsupportedFile(
-            f"{path.name}: unsupported type (use {', '.join(sorted(SUPPORTED))})"
-        )
+        raise UnsupportedFile(f"{path.name}: unsupported type (use {', '.join(sorted(SUPPORTED))})")
     raw = data if data is not None else path.read_bytes()
     if suffix == ".pdf":
         return _pdf(path, raw)
